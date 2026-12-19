@@ -94,8 +94,8 @@ check("name already claimed", run({F: GOOD}, claims=[
 check("unicode homoglyph", run({"domains/wwxx.uk/аb.json": GOOD}), 1)
 check("hyphen name", run({"domains/wwxx.uk/a-.json":
       {**GOOD, "domain": "a-"}}), 1)
-check("lottery reserve aa", run({"domains/wwxx.uk/aa.json": {**GOOD, "domain": "aa"}}), 1)
-check("lottery reserve 88", run({"domains/wwxx.uk/88.json": {**GOOD, "domain": "88"}}), 1)
+check("double-char aa open", run({"domains/wwxx.uk/aa.json": {**GOOD, "domain": "aa"}}), 0)
+check("pure-digit 88 open", run({"domains/wwxx.uk/88.json": {**GOOD, "domain": "88"}}), 0)
 check("empty PR", run({}), 1)
 print(f"\n{passed} passed, {failed} failed")
 sys.exit(1 if failed else 0)

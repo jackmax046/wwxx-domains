@@ -10,8 +10,8 @@ import argparse, json, os, re, sys
 
 SUFFIXES = {"wwxx.uk", "kk5.uk", "kk0.uk", "k5k.uk", "xmx.lat", "baba.lat"}
 # 2-char names never issued via GitHub channel (infra/brand/abuse/occupied-service)
-# NOTE: this list is advisory only; the server-side reserved/premium/lottery-pool
-# list is authoritative at grant time (Git channel never takes lottery-reserved names).
+# NOTE: this list is advisory only; the server-side reserved/premium list
+# is authoritative at grant time.
 RESERVED_2 = {"s", "p", "ip", "mx", "ns", "tu", "go", "qq", "jd", "ai", "io",
               "uk", "cn", "us", "tv", "cc", "me", "co", "de", "eu", "un",
               "ww", "kk", "wt", "gh", "tg", "ok", "no", "id", "pw", "su"}
@@ -53,11 +53,10 @@ def main():
     suffix, name = m.groups()
     if suffix not in SUFFIXES:
         return reject("unknown suffix")
-    # Lottery-pool reserve (井路: 预留两字符搞抽奖): double-char repeats
-    # (aa/bb/11..) and pure-digit pairs (00-99) never via GitHub channel.
-    if name in RESERVED_2 or any(w in name for w in ABUSE_SUBSTR) \
-            or name[0] == name[1] or name.isdigit():
-        return reject("reserved name (incl. lottery-pool reserve)")
+    # Double-char repeats (aa/bb/11..) and pure-digit pairs (00-99) are open
+    # via this channel (2026-12-19); hard reserved names above still apply.
+    if name in RESERVED_2 or any(w in name for w in ABUSE_SUBSTR):
+        return reject("reserved name")
 
     root = os.path.realpath(a.root)
     path = os.path.realpath(os.path.join(root, rel))
