@@ -18,6 +18,9 @@
 > **三字及以上域名不用 Git**，直接到 https://dns.wwxx.uk 站内申请即可，
 > 不要为三字域名提 PR（会被校验拒绝）。本仓库只受理两字域名。
 
+觉得这个项目对你有用，欢迎到仓库点个星支持一下，自愿就好，不点也不影响申请。
+If this project is useful to you, a star on the repository is welcome — entirely optional, and it never affects your application.
+
 ## 规则
 
 - 每人（GitHub ID + WENTIAN 账号双维度）终身限领 1 个 GitHub 通道两字域名；
